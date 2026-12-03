@@ -1,4 +1,4 @@
-import webpush from "web-push";
+import { sendNotification } from "web-push";
 
 export type PushPayload = { title: string; body: string; url: string; tag: string };
 export type PushTarget = { endpoint: string; p256dh: string; auth: string };
@@ -20,7 +20,7 @@ export function webPushSender(env: NodeJS.ProcessEnv = process.env): PushSender 
   return {
     async send(target, payload) {
       try {
-        await webpush.sendNotification(
+        await sendNotification(
           { endpoint: target.endpoint, keys: { p256dh: target.p256dh, auth: target.auth } },
           JSON.stringify(payload),
           { TTL: TTL_SECONDS, timeout: SEND_TIMEOUT_MS, vapidDetails },
