@@ -12,3 +12,6 @@ allowBuilds:
 # the cache directory's ACL grants write access to other principals, which fails on Windows dev machines.
 overrides:
   '@swc/core': 1.16.2
+  # @prisma/config pins effect to 3.20.0, which has a ReDoS in Schema.TemplateLiteral
+  # (GHSA fixed in 3.22.1). Drop this once Prisma ships a version that depends on >= 3.22.1.
+  '@prisma/config>effect': ^3.22.1
