@@ -15,3 +15,6 @@ overrides:
   # @prisma/config pins effect to 3.20.0, which has a ReDoS in Schema.TemplateLiteral
   # (GHSA fixed in 3.22.1). Drop this once Prisma ships a version that depends on >= 3.22.1.
   '@prisma/config>effect': ^3.22.1
+  # prisma pins mysql2 to 3.24.4, which has a SQL injection under NO_BACKSLASH_ESCAPES
+  # (GHSA-f763-mv98-7rv9). Drop this once Prisma ships a version that depends on >= 3.25.0.
+  'prisma>mysql2': ^3.25.0
