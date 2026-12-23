@@ -68,12 +68,7 @@ describe("setProgramPrice", () => {
     return { coach, acct };
   }
   const subscribe = (programId: string, athleteId: string, acct: string, n: string, status = "active") =>
-    tdb.prisma.programPurchase.create({
-      data: {
-        programId, athleteId, kind: "subscription", stripeAccountId: acct, checkoutSessionId: `cs_${n}`,
-        stripeSubscriptionId: `sub_${n}`, status, stripePriceId: "price_x", amount: 1500, currency: "eur",
-      },
-    });
+    makeSubscriptionPurchase(tdb.prisma, programId, athleteId, acct, n, { status });
 
   it("making a program paid without charges enabled is stripe_not_ready", async () => {
     const coach = await makeCoach(tdb.prisma);
