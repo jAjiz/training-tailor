@@ -113,7 +113,13 @@ export async function makePaidContinuous(db: PrismaClient, coachId: string) {
   });
 }
 
-/** A linked subscription purchase (`cs_<n>`, `sub_<n>` on `acct`), as the checkout webhook leaves it. */
+// An hour back, so that purchases the app itself creates in a test are still the newest.
+let lastPurchaseAt = Date.now() - 3_600_000;
+
+/**
+ * A linked subscription purchase (`cs_<n>`, `sub_<n>` on `acct`), as the checkout webhook leaves it. Each one is
+ * created 1 ms after the previous: with the default `now()` two can share a millisecond, and "the newest" is a tie.
+ */
 export async function makeSubscriptionPurchase(
   db: PrismaClient, programId: string, athleteId: string, acct: string, n: string,
   overrides: Partial<{ status: string; currentPeriodEnd: Date | null; cancelAtPeriodEnd: boolean; endedReason: string | null }> = {},
@@ -122,7 +128,7 @@ export async function makeSubscriptionPurchase(
     data: {
       programId, athleteId, kind: "subscription", stripeAccountId: acct, checkoutSessionId: `cs_${n}`,
       stripeSubscriptionId: `sub_${n}`, status: "active", stripePriceId: "price_x", amount: 1500, currency: "eur",
-      ...overrides,
+      createdAt: new Date(++lastPurchaseAt), ...overrides,
     },
   });
 }
